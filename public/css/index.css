@@ -87,3 +87,112 @@ button, .button {
 #button-cart {
     background: #ffa500;
 }
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a0a0a;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+}
+
+.logo {
+  width: 60px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.section-title {
+  text-align: center;
+  margin: 20px 0;
+  color: #1e1e1e;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  background: #fff;
+  width: 260px;
+  text-align: center;
+}
+
+.product-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.add-button {
+  background: #0072ff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-button:hover {
+  background: #005ad3;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #666;
+}
+.products-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.cart-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.cart-btn {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cart-btn.remove {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.cart-btn.update {
+  background-color: #00b894;
+  color: white;
+}
+
+.cart-summary {
+  text-align: center;
+  margin-top: 20px;
+  background: #f3f3f3;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.checkout-btn {
+  background: #0072ff;
+  color: white;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+.empty-cart {
+  text-align: center;
+  margin-top: 50px;
+}

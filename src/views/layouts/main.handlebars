@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{title}}</title>
-  <link rel="stylesheet" href="/css/{{style}}" />
-  <link rel="icon" href="/favicon.ico" />
+  <title>E-commerce Manga Store</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
-  <div class="container">
-    {{{body}}}
-  </div>
+  {{> navbar }}
 
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="/js/ecommerce.js"></script>
+  <main class="container">
+    {{{body}}}
+  </main>
+
+  {{> footer }}
 </body>
 </html>

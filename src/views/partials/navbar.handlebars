@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <a href="/">Inicio</a>
+  <a href="/realtimeproducts">Tiempo Real</a>
+  <a href="/cart">Carrito</a>
+
+  {{#if user}}
+    <a href="/profile">Mi Perfil</a>
+    <span>Hola, {{user.first_name}}</span>
+    <a href="/api/users/logout">Cerrar sesión</a>
+  {{else}}
+    <a href="/login">Login</a>
+    <a href="/register">Registrarse</a>
+  {{/if}}
+</nav>

@@ -1,46 +1,15 @@
-<div class="box">
-    <h1>Productos</h1>
-    <hr>
-    <div class="products-form">
-        <h2>Crear Producto</h2>
-        <form>
-            <label for="title">Título</label>
-            <input name="title" id="title" type="text">
+<h1>Administrador - Productos en Tiempo Real</h1>
 
-            <label for="description">Descripción</label>
-            <input name="description" id="description" type="text">
+<form id="productForm" onsubmit="createProduct(event)">
+  <input id="title" placeholder="Título" required>
+  <input id="description" placeholder="Descripción" required>
+  <input id="code" placeholder="Código" required>
+  <input id="price" type="number" placeholder="Precio" required>
+  <input id="stock" type="number" placeholder="Stock" required>
+  <input id="category" placeholder="Categoría" required>
+  <button type="submit">Agregar Producto</button>
+</form>
 
-            <label for="code">Código</label>
-            <input name="code" id="code" type="text">
+<section class="products-box"></section>
 
-            <label for="price">Precio</label>
-            <input name="price" id="price" type="number">
-
-            <label for="stock">Stock</label>
-            <input name="stock" id="stock" type="number">
-
-            <label for="category">Categoria</label>
-            <input name="category" id="category" type="text">
-
-            <button id="button-create" onclick="createProduct(event)">Crear</button>
-        </form>
-    </div>
-
-    <hr>
-
-    <div class="products-box">
-        {{#each products}}
-            <div class="product-card">
-                <h3>{{this.title}}</h3>
-                <hr>
-                <p>Categoria: {{this.category}}</p>
-                <p>Descripción: {{this.description}}</p>
-                <p>Precio: $ {{this.price}}</p>
-                <button id="button-delete" onclick="deleteProduct('{{this._id}}')">Eliminar</button>
-            </div>
-        {{/each}}
-    </div>
-</div>
-
-<script src="/socket.io/socket.io.js"></script>
-<script src="/js/index.js"></script>
+<script src="/js/ecommerce.js"></script>

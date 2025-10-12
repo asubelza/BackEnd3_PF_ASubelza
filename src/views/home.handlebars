@@ -1,0 +1,15 @@
+<h1>Catálogo de Productos</h1>
+
+<section class="products-grid">
+  {{#each products}}
+  <div class="product-card">
+    <h3>{{this.title}}</h3>
+    <p>{{this.description}}</p>
+    <p>Categoría: {{this.category}}</p>
+    <p>Precio: ${{this.price}}</p>
+    <button onclick="addToCart('{{this._id}}')">Agregar al carrito</button>
+  </div>
+  {{/each}}
+</section>
+
+<script src="/js/index.js"></script>

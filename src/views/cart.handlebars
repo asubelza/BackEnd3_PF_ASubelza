@@ -1,18 +1,23 @@
-<div class="box">
-  <div class="view-products">
-    <a id="button-products" class="button" href="/products">Volver</a>
-  </div>
-  <h1>Productos en el Carrito</h1>
-  <div class="products-box">
-    {{#each products}}
-      <div class="product-card">
-        <h3>{{this.product.title}}</h3>
-        <hr>
-        <p><strong>Categoría:</strong> {{this.product.category}}</p>
-        <p><strong>Precio Unitario:</strong> $ {{this.product.price}}</p>
-        <p><strong>Cantidad:</strong> {{this.quantity}}</p>
-        <!-- Opcional: botones para editar cantidad o eliminar -->
-      </div>
-    {{/each}}
-  </div>
-</div>
+<h1>Tu carrito</h1>
+
+{{#if cart.products.length}}
+  {{#each cart.products}}
+    <div class="cart-item">
+      <h3>{{this.product.title}}</h3>
+      <p>Precio unitario: ${{this.product.price}}</p>
+      <p>Cantidad: {{this.quantity}}</p>
+      <p>Subtotal: ${{multiply this.product.price this.quantity}}</p>
+      <button onclick="removeFromCart('{{this.product._id}}')">Eliminar</button>
+    </div>
+    <hr>
+  {{/each}}
+
+  <h3>Total: ${{calculateTotal cart.products}}</h3>
+  <button onclick="finalizePurchase('{{cart._id}}')">Finalizar compra</button>
+
+{{else}}
+  <p>Tu carrito está vacío 😢</p>
+{{/if}}
+
+<script src="/js/cart.js"></script>
+
