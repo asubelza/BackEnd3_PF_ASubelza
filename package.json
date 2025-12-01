@@ -8,7 +8,9 @@
     "test": "jest --runInBand",
     "test:watch": "cross-env NODE_ENV=test jest --watchAll",
     "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "dev": "nodemon src/app.js",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
   },
   "keywords": [],
   "author": "Alfonso Waldemar Subelza",

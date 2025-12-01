@@ -27,8 +27,8 @@ async function start() {
 
     websocket(io);
 
-    // Arranque
-    httpServer.listen(PORT, () => {
+    // Arranque: escuchar en 0.0.0.0 para Docker
+    httpServer.listen(PORT, "0.0.0.0", () => {
       logger.info(`🚀 Servidor corriendo en http://localhost:${PORT}`);
     });
 

@@ -6,7 +6,7 @@ WORKDIR /app
 # Copiar package.json y package-lock.json
 COPY package*.json ./
 
-# Instalar dependencias (sin devDependencies)
+# Instalar dependencias sin devDependencies
 RUN npm install --omit=dev
 
 # Copiar el resto del código
@@ -21,9 +21,9 @@ WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
 
 # Copiar el código fuente
-COPY --from=builder /app .
+COPY --from=builder /app ./
 
-# Exponer puerto
+# Exponer puerto 8080
 EXPOSE 8080
 
 # Comando para arrancar el servidor
