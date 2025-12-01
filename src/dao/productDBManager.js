@@ -1,49 +1,48 @@
 import productModel from "./models/product.model.js";
 
-class productDBManager {
+class ProductDBManager {
 
     async getAllProducts(params) {
-    const paginateOptions = {
-        page: params.page ? parseInt(params.page) : 1,
-        limit: params.limit ? parseInt(params.limit) : 10,
-    };
+        const paginateOptions = {
+            page: params.page ? parseInt(params.page) : 1,
+            limit: params.limit ? parseInt(params.limit) : 10,
+        };
 
-    if (params.sort === 'asc') paginateOptions.sort = { price: 1 };
-    else if (params.sort === 'desc') paginateOptions.sort = { price: -1 };
+        if (params.sort === 'asc') paginateOptions.sort = { price: 1 };
+        else if (params.sort === 'desc') paginateOptions.sort = { price: -1 };
 
-    let filter = {};
-    if (params.query) {
-        if (params.query.toLowerCase() === 'available') {
-        filter.status = true;
-        } else {
-        filter.category = { $regex: params.query, $options: "i" };
+        let filter = {};
+        if (params.query) {
+            if (params.query.toLowerCase() === 'available') {
+                filter.status = true;
+            } else {
+                filter.category = { $regex: params.query, $options: "i" };
+            }
         }
-    }
 
-    const products = await productModel.paginate(filter, paginateOptions);
+        const products = await productModel.paginate(filter, paginateOptions);
 
-    products.prevLink = products.hasPrevPage ? 
-        `http://localhost:8080/products?page=${products.prevPage}` : null;
-    products.nextLink = products.hasNextPage ? 
-        `http://localhost:8080/products?page=${products.nextPage}` : null;
+        products.prevLink = products.hasPrevPage ? 
+            `http://localhost:8080/products?page=${products.prevPage}` : null;
+        products.nextLink = products.hasNextPage ? 
+            `http://localhost:8080/products?page=${products.nextPage}` : null;
 
-    if (products.prevLink && paginateOptions.limit !== 10) {
-        products.prevLink += `&limit=${paginateOptions.limit}`;
-    }
-    if (products.nextLink && paginateOptions.limit !== 10) {
-        products.nextLink += `&limit=${paginateOptions.limit}`;
-    }
+        if (products.prevLink && paginateOptions.limit !== 10) {
+            products.prevLink += `&limit=${paginateOptions.limit}`;
+        }
+        if (products.nextLink && paginateOptions.limit !== 10) {
+            products.nextLink += `&limit=${paginateOptions.limit}`;
+        }
 
-    if (products.prevLink && paginateOptions.sort) {
-        products.prevLink += `&sort=${params.sort}`;
-    }
-    if (products.nextLink && paginateOptions.sort) {
-        products.nextLink += `&sort=${params.sort}`;
-    }
+        if (products.prevLink && paginateOptions.sort) {
+            products.prevLink += `&sort=${params.sort}`;
+        }
+        if (products.nextLink && paginateOptions.sort) {
+            products.nextLink += `&sort=${params.sort}`;
+        }
 
-    return products;
+        return products;
     }
-
 
     async getProductByID(pid) {
         const product = await productModel.findOne({_id: pid});
@@ -76,4 +75,4 @@ class productDBManager {
     }
 }
 
-export { productDBManager };
+export default ProductDBManager;

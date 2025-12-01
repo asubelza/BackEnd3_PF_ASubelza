@@ -1,12 +1,11 @@
-import CartService from "../services/cart.service.js";
-import TicketService from "../services/ticket.service.js";
-import TicketDTO from "../dto/ticket.dto.js";
+import cartService from "../services/cart.service.js";
+import ticketService from "../services/ticket.service.js";
 
 class CartController {
   async addProduct(req, res, next) {
     try {
       const { cid, pid } = req.params;
-      const result = await CartService.addProductToCart(cid, pid);
+      const result = await cartService.addProductToCart(cid, pid);
       res.json({ status: "success", payload: result });
     } catch (error) {
       next(error);
@@ -18,11 +17,15 @@ class CartController {
       const { cid } = req.params;
       const purchaserEmail = req.user.email;
 
-      const { totalAmount, purchasedProducts, unprocessedProductIds, remainingProducts } =
-        await CartService.purchaseCart(cid, purchaserEmail);
+      const {
+        totalAmount,
+        purchasedProducts,
+        unprocessedProductIds,
+        remainingProducts
+      } = await cartService.purchaseCart(cid, purchaserEmail);
 
-      // Crear ticket
-      const ticket = await TicketService.createTicket(totalAmount, purchaserEmail);
+      // Crear ticket usando Repository → Service
+      const ticket = await ticketService.createTicket(totalAmount, purchaserEmail);
 
       res.json({
         status: "success",
@@ -39,4 +42,3 @@ class CartController {
 }
 
 export default new CartController();
-

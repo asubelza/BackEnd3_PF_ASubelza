@@ -1,6 +1,6 @@
 import UserModel from "./models/user.model.js";
 
-class userDBManager {
+class UserDBManager {
   async createUser(userData) {
     return await UserModel.create(userData);
   }
@@ -22,4 +22,4 @@ class userDBManager {
   }
 }
 
-export { userDBManager };
+export default UserDBManager;

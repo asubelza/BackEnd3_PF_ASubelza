@@ -1,29 +1,26 @@
-import TicketModel from "../dao/models/ticket.model.js";
+import { ticketRepository } from "../repositories/index.js";
 
-const TicketService = {
-  createTicket: async ({ purchaser, amount, products }) => {
-    const ticket = await TicketModel.create({
+class TicketService {
+  async createTicket(amount, purchaser) {
+    return await ticketRepository.create({
       code: `TCK-${Date.now()}`,
       purchase_datetime: new Date(),
       amount,
       purchaser,
-      products
     });
-    return ticket;
-  },
-
-  getTicketById: async (tid) => {
-    const ticket = await TicketModel.findById(tid);
-    if (!ticket) throw new Error(`Ticket ${tid} no encontrado`);
-    return ticket;
-  },
-
-  getAllTickets: async () => {
-    return await TicketModel.find();
   }
-};
 
-export default TicketService;
+  async getTicketById(tid) {
+    return await ticketRepository.getById(tid);
+  }
+
+  async getAllTickets() {
+    return await ticketRepository.getAll();
+  }
+}
+
+export default new TicketService();
+
 
 
 

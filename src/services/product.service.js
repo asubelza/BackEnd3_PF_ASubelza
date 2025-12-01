@@ -1,30 +1,30 @@
-import { cartDBManager } from "../dao/cartDBManager.js";
-import { productDBManager } from "../dao/productDBManager.js";
+import ProductRepository from "../repositories/product.repository.js";
 
-const CartDAO = new cartDBManager(new productDBManager());
-
-class CartService {
-  async getCartById(cid) {
-    return CartDAO.getProductsFromCartByID(cid);
+class ProductService {
+  constructor() {
+    this.repository = new ProductRepository();
   }
 
-  async addProduct(cid, pid) {
-    return CartDAO.addProductByID(cid, pid);
+  async create(data) {
+    return this.repository.create(data);
   }
 
-  async updateCart(cid, products) {
-    return CartDAO.updateAllProducts(cid, products);
+  async getAll() {
+    return this.repository.getAll();
   }
 
-  async updateProductQuantity(cid, pid, quantity) {
-    return CartDAO.updateProductByID(cid, pid, quantity);
+  async getById(id) {
+    return this.repository.getById(id);
   }
 
-  async clearCart(cid) {
-    return CartDAO.deleteAllProducts(cid);
+  async update(id, data) {
+    return this.repository.update(id, data);
+  }
+
+  async delete(id) {
+    return this.repository.delete(id);
   }
 }
 
-export default new CartService();
-
+export default new ProductService();
 

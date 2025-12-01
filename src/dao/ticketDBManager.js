@@ -2,7 +2,7 @@ import TicketModel from "./models/ticket.model.js";
 import TicketDTO from "../dto/ticket.dto.js";
 import { v4 as uuidv4 } from "uuid";
 
-export class ticketDBManager {
+class TicketDBManager {
   constructor() {}
 
   // Crear ticket
@@ -30,7 +30,7 @@ export class ticketDBManager {
     }
   }
 
-  // Opcional: obtener ticket por ID
+  // Obtener ticket por ID
   async getTicketById(tid) {
     try {
       const ticket = await TicketModel.findById(tid);
@@ -41,7 +41,7 @@ export class ticketDBManager {
     }
   }
 
-  // Opcional: obtener todos los tickets
+  // Obtener todos los tickets
   async getAllTickets() {
     try {
       const tickets = await TicketModel.find();
@@ -51,3 +51,5 @@ export class ticketDBManager {
     }
   }
 }
+
+export default TicketDBManager;

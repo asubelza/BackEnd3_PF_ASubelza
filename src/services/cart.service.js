@@ -1,6 +1,14 @@
-import { cartDBManager } from "../dao/cartDBManager.js";
-import { productDBManager } from "../dao/productDBManager.js";
+import { cartRepository, productRepository } from "../repositories/index.js";
 
-const CartService = new cartDBManager(new productDBManager());
+class CartService {
+  async addProductToCart(cartId, productId) {
+    return await cartRepository.addProduct(cartId, productId);
+  }
 
-export default CartService;
+  async purchaseCart(cartId, purchaserEmail) {
+    return await cartRepository.purchase(cartId, purchaserEmail);
+  }
+}
+
+export default new CartService();
+

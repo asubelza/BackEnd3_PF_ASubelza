@@ -1,31 +1,43 @@
-import { userDBManager } from "../dao/userDBManager.js"; // reemplaza user.dao.js
 import bcrypt from "bcrypt";
+import UserRepository from "../repositories/user.repository.js";
 
-const UserService = new userDBManager();
+class UserService {
+  constructor() {
+    this.repository = new UserRepository();
+  }
 
-export default {
-  register: async (userData) => {
+  async register(userData) {
+    const existingUser = await this.repository.getByEmail(userData.email);
+    if (existingUser) {
+      throw new Error("El usuario ya existe con ese email");
+    }
+
     const hashedPassword = await bcrypt.hash(userData.password, 10);
-    const user = await UserService.createUser({ ...userData, password: hashedPassword });
-    return user;
-  },
 
-  login: async (email, password) => {
-    const user = await UserService.getUserByEmail(email);
+    return this.repository.create({
+      ...userData,
+      password: hashedPassword,
+    });
+  }
+
+  async login(email, password) {
+    const user = await this.repository.getByEmail(email);
     if (!user) throw new Error("Usuario no encontrado");
 
     const isValid = await bcrypt.compare(password, user.password);
     if (!isValid) throw new Error("Contraseña incorrecta");
 
     return user;
-  },
+  }
 
-  getCurrent: async (user) => {
-    // Devuelve solo campos seguros
+  async getCurrent(user) {
     const { password, ...safeUser } = user;
     return safeUser;
-  },
-};
+  }
+}
+
+export default new UserService();
+
 
 
 
